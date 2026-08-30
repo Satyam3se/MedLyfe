@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Appointments | MedLyfe{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-calendar-check" style="color:var(--primary);"></i> Manage Appointments</h1>
+        <p>Book, view and manage your consultations with ease</p>
+    </div>
+</div>
+
+<section class="appointment-landing">
+    <div class="container">
+        <div class="appointment-options">
+            {% if user.is_authenticated %}
+                <div class="option-card">
+                    <div style="font-size:2.5rem;color:var(--primary);margin-bottom:16px;">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h3>Your Appointments</h3>
+                    <p>See all your upcoming and past appointments in one place.</p>
+                    <a href="{% url 'appointment_list' %}" class="btn">
+                        <i class="fas fa-arrow-right"></i> View Appointments
+                    </a>
+                </div>
+                <div class="option-card">
+                    <div style="font-size:2.5rem;color:var(--accent);margin-bottom:16px;">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h3>Book New Appointment</h3>
+                    <p>Schedule a new consultation with one of our verified doctors.</p>
+                    <a href="{% url 'create_appointment' %}" class="btn btn-accent">
+                        <i class="fas fa-plus"></i> Book Now
+                    </a>
+                </div>
+            {% else %}
+                <div class="option-card">
+                    <div style="font-size:2.5rem;color:var(--primary);margin-bottom:16px;">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3>Sign In to Continue</h3>
+                    <p>Please log in to view or book your medical appointments.</p>
+                    <a href="{% url 'users:login' %}" class="btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </div>
+                <div class="option-card">
+                    <div style="font-size:2.5rem;color:var(--accent);margin-bottom:16px;">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>New to MedLyfe?</h3>
+                    <p>Create a free account to start managing your health today.</p>
+                    <a href="{% url 'users:signup_choice' %}" class="btn btn-accent">
+                        <i class="fas fa-rocket"></i> Sign Up Free
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

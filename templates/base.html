@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MedLyfe — Your all-in-one digital health platform. Book appointments, check symptoms with AI, find medicine substitutes, and track your wellness." />
+
+    <title>{% block title %}MedLyfe | Your Health Simplified{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header class="main-header" id="main-header">
+        <div class="main-nav">
+            <a href="{% url 'index' %}" class="logo">
+                <i class="fas fa-heart-pulse" style="margin-right:8px;"></i>MedLyfe
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                <a href="{% url 'medicines' %}"><i class="fas fa-pills"></i> Medicines</a>
+                <a href="{% url 'schemes' %}"><i class="fas fa-landmark"></i> Gov Schemes</a>
+                <a href="{% url 'diagnose' %}"><i class="fas fa-brain"></i> Diagnose</a>
+                <a href="{% url 'appointment_list' %}"><i class="fas fa-calendar-check"></i> Appointments</a>
+                <a href="{% url 'fundraise' %}"><i class="fas fa-hand-holding-heart"></i> Fund Raise</a>
+                <a href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+
+                {% if user.is_authenticated and user.profile.user_type == 'doctor' %}
+                    <a href="{% url 'create_prescription' %}"><i class="fas fa-file-medical"></i> Prescriptions</a>
+                {% endif %}
+                {% if user.is_authenticated and user.profile.user_type == 'user' %}
+                    <a href="{% url 'health_tracker' %}"><i class="fas fa-chart-line"></i> Tracker</a>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <a href="#" style="color: var(--text-muted);">
+                        <i class="fas fa-user-circle" style="color:var(--primary);"></i> {{ user.username }}
+                    </a>
+                    <a href="{% url 'users:logout' %}" class="btn" style="padding:8px 18px;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'users:login' %}" class="btn btn-outline" style="padding:8px 18px;">Login</a>
+                    <a href="{% url 'users:signup_choice' %}" class="btn" style="padding:8px 18px;">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p style="color:var(--primary);font-weight:800;font-size:1.1rem;">
+                    <i class="fas fa-heart-pulse"></i> MedLyfe
+                </p>
+                <div class="footer-links">
+                    <a href="{% url 'about_us' %}">About Us</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                    <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+                    <a href="{% url 'terms_of_service' %}">Terms of Service</a>
+                </div>
+                <p class="copyright">© {% now "Y" %} MedLyfe. All Rights Reserved. Built with <i class="fas fa-heart" style="color:#ef4444;"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        // Close menu on link click (mobile)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Header scroll shadow
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 20) {
+                header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.5)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

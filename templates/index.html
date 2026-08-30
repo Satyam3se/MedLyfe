@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}MedLyfe | Your Health Simplified{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="fas fa-shield-heart"></i> Trusted by thousands of patients
+        </div>
+        <h1>Your Health,<br><span>Simplified.</span></h1>
+        <p>Access top-quality healthcare from the comfort of your home. Connect with doctors, manage your health, and get the care you need — when you need it.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'appointment_list' %}" class="btn"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+            <a href="{% url 'diagnose' %}" class="btn btn-outline"><i class="fas fa-brain"></i> Check Symptoms</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="number">10K+</span>
+                <span class="label">Patients Served</span>
+            </div>
+            <div class="hero-stat">
+                <span class="number">500+</span>
+                <span class="label">Verified Doctors</span>
+            </div>
+            <div class="hero-stat">
+                <span class="number">24/7</span>
+                <span class="label">Support Available</span>
+            </div>
+            <div class="hero-stat">
+                <span class="number">4.9★</span>
+                <span class="label">Average Rating</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="services-section">
+    <div class="container">
+        <h2 class="section-title">Our Core Services</h2>
+        <p class="section-subtitle">Everything you need for complete healthcare management, all in one place.</p>
+        <div class="services-grid">
+            <a href="{% url 'medicines' %}" class="service-card">
+                <div class="icon"><i class="fas fa-pills"></i></div>
+                <h3>Medicine Substitutes</h3>
+                <p>Find affordable and reliable substitutes for your prescribed medicines instantly.</p>
+            </a>
+            <a href="{% url 'consultation' %}" class="service-card">
+                <div class="icon"><i class="fas fa-video"></i></div>
+                <h3>Virtual Consultations</h3>
+                <p>Connect with certified doctors for a private one-on-one video consultation.</p>
+            </a>
+            <a href="{% url 'diagnose' %}" class="service-card">
+                <div class="icon"><i class="fas fa-brain"></i></div>
+                <h3>AI Symptom Checker</h3>
+                <p>Our smart AI tool helps you understand your symptoms and get guidance fast.</p>
+            </a>
+            <a href="{% url 'health_tracker' %}" class="service-card">
+                <div class="icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Wellness Tracker</h3>
+                <p>Monitor your health vitals and track your wellness journey over time.</p>
+            </a>
+            <a href="{% url 'schemes' %}" class="service-card">
+                <div class="icon"><i class="fas fa-landmark"></i></div>
+                <h3>Government Schemes</h3>
+                <p>Discover health schemes and government initiatives you're eligible for.</p>
+            </a>
+            <a href="{% url 'fundraise' %}" class="service-card">
+                <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Health Fundraising</h3>
+                <p>Raise funds for medical needs and support others in their health journey.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container" style="position:relative; z-index:1;">
+        <h2>Ready to Take Control of Your Health?</h2>
+        <p>Join MedLyfe today and experience a new era of healthcare management.</p>
+        <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+            <a href="{% url 'users:signup_choice' %}" class="btn btn-accent"><i class="fas fa-rocket"></i> Get Started Free</a>
+            <a href="{% url 'about_us' %}" class="btn btn-secondary"><i class="fas fa-info-circle"></i> Learn More</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
