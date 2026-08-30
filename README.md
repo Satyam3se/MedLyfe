@@ -1,8 +1,6 @@
-<div align="center">
-
-<img src="https://img.shields.io/badge/MedLyfe-Healthcare%20Platform-1a73e8?style=for-the-badge&logo=django&logoColor=white" alt="MedLyfe" height="50"/>
-
 # 🩺 MedLyfe — Your Personal Healthcare Companion
+
+<div align="center">
 
 **A comprehensive, AI-powered healthcare management platform built with Django**
 
@@ -11,8 +9,6 @@
 [![Google Gemini](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Getting Started](#-getting-started) • [Project Structure](#-project-structure) • [Screenshots](#-screenshots)
 
 </div>
 
